@@ -1,16 +1,14 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  creationTimestamp: null
   labels:
     app: test
   name: test
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: test
-  strategy: {}
   template:
     metadata:
       creationTimestamp: null
@@ -20,8 +18,11 @@ spec:
       containers:
       - image: busybox:latest
         name: busybox
-        resources: {}
-        command: 
-          - /bin/sh -c 
+        command:
+          - /bin/sh -c
           - sleep 20d
-status: {}
+        resources:
+          limit:
+            cpu: 50m
+            memory: 50Mi
+          

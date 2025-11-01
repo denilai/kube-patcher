@@ -19,7 +19,7 @@ COPY --from=builder /install /usr/local
 
 # Копируем исходный код
 COPY patcher.py .
-COPY config.yaml .
+COPY .helm/config.yaml .
 
 # Запускаем скрипт
-CMD ["python", "main.py"]
+CMD ["python", "patcher.py"]

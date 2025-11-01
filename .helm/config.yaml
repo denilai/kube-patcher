@@ -23,8 +23,8 @@ deployments:
 # ... остальные секции (execution, logging) без изменений ...
 execution:
   delay_seconds: 15
-  workers: 10
-  dry_run: false
+  workers: 2
+  dry_run: true
 
 logging:
   level: "INFO"

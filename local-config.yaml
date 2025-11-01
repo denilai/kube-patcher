@@ -1,0 +1,26 @@
+# Настройки фильтрации неймспейсов
+namespaces:
+  # ВКЛЮЧИТЬ, если имя подходит ХОТЯ БЫ ПОД ОДИН из этих паттернов
+  include_patterns:
+    - default
+    - exclude
+
+  # ИСКЛЮЧИТЬ из уже отобранных, если имя подходит ХОТЯ БЫ ПОД ОДИН из этих паттернов
+  exclude_patterns: []
+
+# Настройки фильтрации деплойментов
+deployments:
+  include_patterns:
+    - ".*"              # Включаем все деплойменты по умолчанию
+
+  exclude_patterns: []
+    # - exclude
+
+# ... остальные секции (execution, logging) без изменений ...
+execution:
+  delay_seconds: 15
+  workers: 2
+  dry_run: false
+
+logging:
+  level: "INFO"
