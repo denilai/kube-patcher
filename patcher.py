@@ -8,7 +8,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from kubernetes import client, config
 from kubernetes.client.rest import ApiException
 
-# --- Константы ---
 ANNOTATION_KEY = "prometheus.io/scrape"
 ANNOTATION_VALUE = "false"
 CONFIG_FILE_PATH = "config.yaml"
@@ -136,12 +135,9 @@ def process_namespace(namespace, conf):
             skipped_count += 1
             continue
 
-        # --- КОНЕЦ ИЗМЕНЕННОГО БЛОКА ЛОГИКИ ---
-
     return namespace, updated_count, error_count, skipped_count
 
 def main():
-    # ... (функция main остается без изменений) ...
     cfg = load_config()
     setup_logging(cfg['logging']['level'])
     try:
@@ -190,7 +186,9 @@ def main():
     logging.info(f"Total deployments updated/patched: {total_updated}")
     logging.info(f"Total deployments skipped (already compliant): {total_skipped}")
     logging.info(f"Total errors encountered: {total_errors}")
-    if total_errors > 0: sys.exit(1)
+    
+    if total_errors > 0:
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
