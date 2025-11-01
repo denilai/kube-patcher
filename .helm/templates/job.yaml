@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: k8s-annotator-run-{{ now | unixEpoch }}
+  # ... аннотации для Helm Hooks ...
+spec:
+  template:
+    spec:
+      serviceAccountName: {{ include ".helm.serviceAccountName" . }}
+      containers:
+      - name: annotator
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        volumeMounts:
+        - name: config-volume
+          mountPath: /app/config.yaml
+          subPath: config.yaml
+      volumes:
+      - name: config-volume
+        configMap:
+          name: k8s-annotator-config
+      restartPolicy: Never
+  backoffLimit: 1

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: k8s-annotator-config
+data:
+  config.yaml: |-
+    {{ .Files.Get .Values.configfile | nindent 4 }}

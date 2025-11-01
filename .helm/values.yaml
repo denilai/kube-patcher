@@ -1,0 +1,10 @@
+image:
+  repository: harbor.uis.st/images/tools/kube-annotator
+  tag: 0.1.0
+
+# Вся конфигурация скрипта теперь здесь.
+# Это содержимое будет напрямую вставлено в ConfigMap.
+
+configfile: config.yaml
+serviceAccount:
+  create: true
